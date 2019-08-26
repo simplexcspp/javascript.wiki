@@ -335,3 +335,56 @@ const arr3 = [
     4
 ]
 ```
+
+### 5.解构赋值Destructuring
+- 5.1当访问某对象的多个属性时应使用解构赋值方式，因为解构赋值能避免为这些属性创建临时引用。eslint规则：`prefer-destructuring`
+```
+// bad
+function getFullName(user) {
+  const firstName = user.firstName;
+  const lastName = user.lastName;
+
+  return `${firstName} ${lastName}`;
+}
+
+// good
+function getFullName(user) {
+  const { firstName, lastName } = user;
+  return `${firstName} ${lastName}`;
+}
+
+// best
+function getFullName({ firstName, lastName }) {
+  return `${firstName} ${lastName}`;
+}
+
+```
+- 5.2使用数组解构赋值方式获取数组元素，eslint规则：`prefer-destructuring`
+```
+const arr = [1, 2, 3, 4];
+
+// bad
+const first = arr[0];
+const second = arr[1];
+
+// good
+const [first, second] = arr;
+```
+- 5.3访问函数返回值的方式尽可能使用对象解构赋值代替数组解构赋值，因为数组解构赋值方式不便于扩展返回的对象，且访问有属性在数组中顺序的限制。
+```
+// bad
+function processInput(input) {
+  return [left, right, top, bottom];
+}
+
+// 访问属性需要考虑属性的顺序
+const [left, __, top] = processInput(input);
+
+// good
+function processInput(input) {
+  return { left, right, top, bottom };
+}
+
+// 访问属性只需考虑需要的属性
+const { left, top } = processInput(input);
+```
