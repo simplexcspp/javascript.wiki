@@ -388,3 +388,120 @@ function processInput(input) {
 // 访问属性只需考虑需要的属性
 const { left, top } = processInput(input);
 ```
+
+### 6.字符串String
+- 6.1使用单引号定义字符串，eslint规则：`quotes`
+```
+// bad
+const name = "Capt. Janeway";
+
+// bad - 模板字符串应包含换行或插值
+const name = `Capt. Janeway`;
+
+// good
+const name = 'Capt. Janeway';
+```
+- 6.2字符串与变量连接时，使用模板字符串方式，因为模板字符串语法简洁、可读性好且支持适当的换行和字符串插值功能。eslint规则：`prefer-template template-curly-spacing`
+```
+// bad
+function sayHi(name) {
+  return 'How are you, ' + name + '?';
+}
+
+// bad
+function sayHi(name) {
+  return ['How are you, ', name, '?'].join();
+}
+
+// bad
+function sayHi(name) {
+  return `How are you, ${ name }?`;
+}
+
+// good
+function sayHi(name) {
+  return `How are you, ${name}?`;
+}
+```
+- 6.3不使用`eval()`来解析字符串，漏洞较多。 eslint规则: `no-eval`
+- 6.4尽量避免不必要的字符串转义，因为不必要`\`的可读性较差，必要时才添加。eslint规则：`no-useless-escape`
+```
+// bad
+const foo = '\'this\' \i\s \"quoted\"';
+
+// good
+const foo = '\'this\' is "quoted"';
+const foo = `my name is '${name}'`;
+```
+
+### 7函数Functions
+- 7.1多个参数的函数宜将每个参数单独放一行，最后一项后面加`,`，eslint规则：`function-paren-newline`
+```
+// bad
+function foo(bar,
+             baz,
+             quux) {
+  // ...
+}
+
+// good
+function foo(
+  bar,
+  baz,
+  quux,
+) {
+  // ...
+}
+
+// bad
+console.log(foo,
+  bar,
+  baz);
+
+// good
+console.log(
+  foo,
+  bar,
+  baz,
+);
+```
+- 7.2尽量以扩展运算符`...`代替`apply`的方式调用函数，这样不需要提供一个函数调用上下文，且`apply`调用函数方式不宜把控。eslint规则：`prefer-spread`
+```
+// bad
+Math.max.apply(null,[1,2,3,6])
+
+// good
+Math.max(...[1,2,3,6])
+
+// bad
+new (Function.prototype.bind.apply(Date, [null, 2016, 8, 5]));
+
+// good
+new Date(...[2016, 8, 5]);
+
+```
+- 7.3函数参数不应被再次赋值(分配)，重新赋值参数可能导致意外行为发生，特别是重新分配`arguments`对象，eslint规则：`no-param-reassign`
+```
+// bad
+function f1(a) {
+  a = 1;
+  // ...
+}
+
+function f2(a) {
+  if (!a) { a = 1; }
+  // ...
+}
+
+// good
+function f3(a) {
+  const b = a || 1;
+  // ...
+}
+
+function f4(a = 1) {
+  // ...
+}
+```
+
+### 8箭头函数Arrow Functions
