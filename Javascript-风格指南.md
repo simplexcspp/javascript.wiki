@@ -434,8 +434,9 @@ const foo = '\'this\' is "quoted"';
 const foo = `my name is '${name}'`;
 ```
 
-### 7函数Functions
-- 7.1多个参数的函数宜将每个参数单独放一行，最后一项后面加`,`，eslint规则：`function-paren-newline`
+### 7.函数Functions
+- 7.1使用函数字面量方式声明函数，而非`new Function`方式。eslint规则：`no-new-func`
+- 7.2多个参数的函数宜将每个参数单独放一行，最后一项后面加`,`，eslint规则：`function-paren-newline`
 ```
 // bad
 function foo(bar,
@@ -465,7 +466,7 @@ console.log(
   baz,
 );
 ```
-- 7.2尽量以扩展运算符`...`代替`apply`的方式调用函数，这样不需要提供一个函数调用上下文，且`apply`调用函数方式不宜把控。eslint规则：`prefer-spread`
+- 7.3尽量以扩展运算符`...`代替`apply`的方式调用函数，这样不需要提供一个函数调用上下文，且`apply`调用函数方式不宜把控。eslint规则：`prefer-spread`
 ```
 // bad
 Math.max.apply(null,[1,2,3,6])
@@ -480,7 +481,7 @@ new (Function.prototype.bind.apply(Date, [null, 2016, 8, 5]));
 new Date(...[2016, 8, 5]);
 
 ```
-- 7.3函数参数不应被再次赋值(分配)，重新赋值参数可能导致意外行为发生，特别是重新分配`arguments`对象，eslint规则：`no-param-reassign`
+- 7.4函数参数不应被再次赋值(分配)，重新赋值参数可能导致意外行为发生，特别是重新分配`arguments`对象，eslint规则：`no-param-reassign`
 ```
 // bad
 function f1(a) {
@@ -501,6 +502,102 @@ function f3(a) {
 
 function f4(a = 1) {
   // ...
+}
+```
+- 7.5不改变函数参数对象，因为操作函数参数传入的对象可能会在原始调用程序中造成不必要的变量副作用。eslint规则：`no-param-reassign`
+```
+// bad
+function f1(obj) {
+  obj.key = 1;
+}
+
+// good
+function f2(obj) {
+  const key = Object.prototype.hasOwnProperty.call(obj, 'key') ? obj.key : 1;
+}
+```
+- 7.6函数签名间保留空格，便于函数名修改时不必要人为添加删除空格。eslint规则：`space-before-function-paren space-before-blocks`
+```
+// bad
+const f = function(){};
+const g = function (){};
+const h = function() {};
+
+// good
+const x = function () {};
+const y = function a() {};
+```
+- 7.7带默认值的函数参数应为最后一个参数。
+```
+// bad
+function handleThings(opts = {}, name) {
+  // ...
+}
+
+// good
+function handleThings(name, opts = {}) {
+  // ...
+}
+```
+- 7.8注意函数默认参数副作用。
+```
+var b = 1;
+// bad
+function count(a = b++) {
+  console.log(a);
+}
+count();  // 1
+count();  // 2
+count(3); // 3
+count();  // 3
+```
+- 7.9使用函数参数默认值代替改变函数参数对象。
+```
+// really bad
+function handleThings(opts) {
+  // No! We shouldn’t mutate function arguments.
+  // Double bad: if opts is falsy it'll be set to an object which may
+  // be what you want but it can introduce subtle bugs.
+  opts = opts || {};
+  // ...
+}
+
+// still bad
+function handleThings(opts) {
+  if (opts === void 0) {
+    opts = {};
+  }
+  // ...
+}
+
+// good
+function handleThings(opts = {}) {
+  // ...
+}
+```
+- 7.10函数参数不应命名为`arguments`, 因为命名为`arguments`的参数将会覆盖原函数作用域内的`arguments`对象。
+```
+// bad
+function foo(name, options, arguments) {
+  // ...
+}
+
+// good
+function foo(name, options, args) {
+  // ...
+}
+```
+- 7.11使用`rest`参数的方式代替操作`arguments`对象获取函数参数，因为`rest`语法明确你要提取参数，且总是返回数组，而非`Array-like`。eslint规则：`prefer-rest-params`
+```
+// bad
+function concatenateAll() {
+  const args = Array.prototype.slice.call(arguments);
+  return args.join('');
+}
+
+// good
+function concatenateAll(...args) {
+  return args.join('');
 }
 ```
 
