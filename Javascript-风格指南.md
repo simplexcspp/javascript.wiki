@@ -600,5 +600,97 @@ function concatenateAll(...args) {
   return args.join('');
 }
 ```
+- 7.12不要在非函数作用域中(`if, while, {}`etc)直接声明函数，虽然浏览器允许这种声明方式，但不用浏览器对这种声明方式解析不一致。若要声明应使用将函数赋值给变量的方式声明，eslint规则：`no-loop-func`
+```
+// bad
+if (currentUser) {
+  function test() {
+    console.log('Nope.');
+  }
+}
+
+// good
+let test;
+if (currentUser) {
+  test = () => {
+    console.log('Yup.');
+  };
+}
+```
+- 7.13使用声明函数表达式的方式代替直接函数声明，eslint规则：`func-style`
+> 函数声明存在提升，这意味着在定义函数之前很容易引用它，容易造成可读性和可维护性较差
+```
+// bad
+function foo() {
+  // ...
+}
+
+// bad
+const foo = function () {
+  // ...
+};
+
+// good
+// 函数名与引用函数的变量名使用不用名称
+const short = function longUniqueMoreDescriptiveLexicalFoo() {
+  // ...
+};
+```
 
 ### 8箭头函数Arrow Functions
+
+- 8.1当必须使用匿名函数(回调函数)时，尽量使用箭头函数。eslint规则:`prefer-arrow-callback, arrow-spacing`
+> 因为箭头函数语法简洁，且this绑定为定义时所在的作用域，而不是指向运行时所在的作用域，这通常可能是你期望的结果。
+```
+// bad
+[1, 2, 3].map(function (x) {
+  const y = x + 1;
+  return x * y;
+});
+
+// good
+[1, 2, 3].map((x) => {
+  const y = x + 1;
+  return x * y;
+});
+```
+- 8.2如果箭头函数函数体仅由一个语句组成，且该语句返回一个没有副作用的表达式，则省略大括号并使用隐式返回。反之，则应保留大括号并使用return语句。eslint规则：`arrow-parens, arrow-body-style`
+```
+// bad
+[1, 2, 3].map((number) => {
+  const nextNumber = number + 1;
+  `A string containing the ${nextNumber}.`;
+});
+
+// good
+[1, 2, 3].map((number) => `A string containing the ${number + 1}.`);
+
+// good
+[1, 2, 3].map((number) => {
+  const nextNumber = number + 1;
+  return `A string containing the ${nextNumber}.`;
+});
+
+// good
+[1, 2, 3].map((number, index) => ({
+  [index]: number,
+}));
+
+// No implicit return with side effects
+function foo(callback) {
+  const val = callback();
+  if (val === true) {
+    // Do something if callback returns true
+  }
+}
+
+let bool = false;
+
+// bad
+foo(() => bool = true);
+
+// good
+foo(() => {
+  bool = true;
+});
+```
