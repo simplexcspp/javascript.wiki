@@ -694,3 +694,77 @@ foo(() => {
   bool = true;
 });
 ```
+- 8.3返回值为一个多行表达式时，宜使用`()`包裹，可读性更好。
+```
+// bad
+['get', 'post', 'put'].map((httpMethod) => Object.prototype.hasOwnProperty.call(
+    httpMagicObjectWithAVeryLongName,
+    httpMethod,
+  )
+);
+
+// good
+['get', 'post', 'put'].map((httpMethod) => (
+  Object.prototype.hasOwnProperty.call(
+    httpMagicObjectWithAVeryLongName,
+    httpMethod,
+  )
+));
+```
+- 8.4始终在函数参数周围加上`()`，以保持清晰和一致性, 且易于添加或删除函数参数。eslint规则：`arrow-parens`
+```
+// bad
+[1, 2, 3].map(x => {
+  const y = x + 1;
+  return x * y;
+});
+
+// good
+[1, 2, 3].map((x) => {
+  const y = x + 1;
+  return x * y;
+});
+```
+- 8.5避免比较运算符`<=, >=`与箭头函数标识符`=>`混淆，eslint规则：`no-confusing-arrow`
+```
+// bad
+const itemHeight = (item) => item.height <= 256 ? item.largeSize : item.smallSize;
+
+// bad
+const itemHeight = (item) => item.height >= 256 ? item.largeSize : item.smallSize;
+
+// good
+const itemHeight = (item) => (item.height <= 256 ? item.largeSize : item.smallSize);
+
+// good
+const itemHeight = (item) => {
+  const { height, largeSize, smallSize } = item;
+  return height <= 256 ? largeSize : smallSize;
+};
+```
+- 8.6使用隐式返回的箭头函数，函数体不应换行。eslint规则：`implicit-arrow-linebreak`
+```
+// bad
+(foo) =>
+  bar;
+
+(foo) =>
+  (bar);
+
+// good
+(foo) => bar;
+(foo) => (bar);
+(foo) => (
+   bar
+)
+```
+
+### 9类和构造函数Classes & Constructors
+
+### 10模块Modules
+
+### 11属性Properties
+
+### 12变量Variables
+
+### 13控制语句
