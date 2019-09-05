@@ -761,10 +761,238 @@ const itemHeight = (item) => {
 
 ### 9类和构造函数Classes & Constructors
 
+- 9.1使用`class`语法代替直接操作原型`prototype`，因为`class`语法更简洁，更容易推理。
+```
+// bad
+function Queue(contents = []) {
+  this.queue = [...contents];
+}
+Queue.prototype.pop = function () {
+  const value = this.queue[0];
+  this.queue.splice(0, 1);
+  return value;
+};
+
+// good
+class Queue {
+  constructor(contents = []) {
+    this.queue = [...contents];
+  }
+  pop() {
+    const value = this.queue[0];
+    this.queue.splice(0, 1);
+    return value;
+  }
+}
+```
+- 9.2使用`extends`继承，因为它是一种不破坏`instanceof`机制的内置继承方法。
+```
+// bad
+function Queue(contents = []) {
+  this.queue = [...contents];
+}
+Queue.prototype.pop = function () {
+  const value = this.queue[0];
+  this.queue.splice(0, 1);
+  return value;
+};
+
+function PeekableQueue(contents) {
+  Queue.apply(this, contents);
+}
+PeekableQueue.prototype.peek = function () {
+  return this.queue[0];
+};
+
+// good
+class Queue {
+  constructor(contents = []) {
+    this.queue = [...contents];
+  }
+  pop() {
+    const value = this.queue[0];
+    this.queue.splice(0, 1);
+    return value;
+  }
+}
+
+class PeekableQueue extends Queue {
+  peek() {
+    return this.queue[0];
+  }
+}
+
+```
+- 9.3方法可以通过返回`this`来进行链式调用。
+```
+// bad
+function Jedi() { }
+Jedi.prototype.jump = function () {
+  this.jumping = true;
+  return true;
+};
+
+Jedi.prototype.setHeight = function (height) {
+  this.height = height;
+};
+
+const luke = new Jedi();
+luke.jump(); // => true
+luke.setHeight(20); // => undefined
+
+// good
+class Jedi {
+  jump() {
+    this.jumping = true;
+    return this;
+  }
+
+  setHeight(height) {
+    this.height = height;
+    return this;
+  }
+}
+
+const luke = new Jedi();
+
+luke.jump()
+  .setHeight(20);
+```
+- 9.4类可以编写一个自定义的`toString()`方法，但要确保它“成功工作”，且不会产生副作用。
+```
+class Jedi {
+  constructor(options = {}) {
+    this.name = options.name || 'no name';
+  }
+
+  getName() {
+    return this.name;
+  }
+
+  toString() {
+    return `Jedi - ${this.getName()}`;
+  }
+}
+```
+- 9.5如果未指定类构造函数，代码解析时会默认一个构造函数。人为指定一个空构造函数或指定一个仅是代理父类的构造函数是不必要的。eslint规则：`no-useless-constructor`
+```
+// bad
+class A {
+    constructor () {
+    }
+}
+
+class B extends A {
+    constructor (...args) {
+      super(...args);
+    }
+}
+
+// good
+class A { }
+
+class A {
+    constructor () {
+        doSomething();
+    }
+}
+
+class B extends A {
+    constructor() {
+        super('foo');
+    }
+}
+
+class B extends A {
+    constructor() {
+        super();
+        doSomething();
+    }
+}
+```
+- 9.6避免重复类成员，重复类成员会取最后一个生效，属于重复声明bug。eslint规则：`no-dupe-class-members`
+```
+// bad
+class Foo {
+  bar() { return 1; }
+  bar() { return 2; }
+}
+
+// good
+class Foo {
+  bar() { return 1; }
+}
+
+// good
+class Foo {
+  bar() { return 2; }
+}
+```
+
 ### 10模块Modules
 
 ### 11属性Properties
 
 ### 12变量Variables
 
-### 13控制语句
+### 13控制语句Control Statements
+- 13.1控制语句过长，或语句每个控制条件过长时，每个控制条件应换行书写，且逻辑运算符应书写在行首。
+> 在行首书写逻辑运算符可以保持运算符对齐，遵循类似于方法链接的模式。同时也提高了代码可读性，更容易直观地阅读复杂的逻辑。
+```
+// bad
+if ((foo === 123 || bar === 'abc') && doesItLookGoodWhenItBecomesThatLong() && isThisReallyHappening()) {
+  thing1();
+}
+
+// bad
+if (foo === 123 &&
+  bar === 'abc') {
+  thing1();
+}
+
+// bad
+if (foo === 123
+  && bar === 'abc') {
+  thing1();
+}
+
+// bad
+if (
+  foo === 123 &&
+  bar === 'abc'
+) {
+  thing1();
+}
+
+// good
+if (
+  foo === 123
+  && bar === 'abc'
+) {
+  thing1();
+}
+
+// good
+if (
+  (foo === 123 || bar === 'abc')
+  && doesItLookGoodWhenItBecomesThatLong()
+  && isThisReallyHappening()
+) {
+  thing1();
+}
+
+// good
+if (foo === 123 && bar === 'abc') {
+  thing1();
+}
+```
+- 13.2避免使用条件运算符来代替控制语句
+```
+// bad
+!isRunning && startRunning();
+
+// good
+if (!isRunning) {
+  startRunning();
+}
+```
