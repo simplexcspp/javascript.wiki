@@ -931,6 +931,69 @@ class Foo {
 
 ### 10模块Modules
 
+- 10.1尽量使用es6模块`import/export`代替非标准的模块系统。
+```
+// bad
+const AirbnbStyleGuide = require('./AirbnbStyleGuide');
+module.exports = AirbnbStyleGuide.es6;
+
+// ok
+import AirbnbStyleGuide from './AirbnbStyleGuide';
+export default AirbnbStyleGuide.es6;
+
+// best
+import { es6 } from './AirbnbStyleGuide';
+export default es6;
+```
+- 10.2尽量不使用`*`整体导入模块，这样可确保只有一个默认导出。
+```
+// bad
+import * as AirbnbStyleGuide from './AirbnbStyleGuide';
+
+// good
+import AirbnbStyleGuide from './AirbnbStyleGuide';
+```
+- 10.3不使用`export`和`import`语句结合在一起，写成一行。虽然写成一行代码简洁，但有明确的导入和导出方式的写法，可以使事情保持一致，代码更易读。
+```
+// bad
+// filename es6.js
+export { es6 as default } from './AirbnbStyleGuide';
+
+// bad
+export { foo, bar } from 'my_module';
+
+// good
+// filename es6.js
+import { es6 } from './AirbnbStyleGuide';
+export default es6;
+```
+- 10.4多个模块只从唯一路径一次导入，从同一路径导入多次会使代码更难维护。eslint规则：`no-duplicate-imports`
+```
+// bad
+import foo from 'foo';
+// … some other imports … //
+import { named1, named2 } from 'foo';
+
+// good
+import foo, { named1, named2 } from 'foo';
+
+// good
+import foo, {
+  named1,
+  named2,
+} from 'foo';
+```
+- 10.5不导出可变的绑定，一般情况下模块导出应避免冲突，尤其是导出可变的绑定时更应注意。虽然在某些特殊情况下可能需要导出可变绑定，但大多数情况，应只导出常量引用。eslint规则：`import/no-mutable-exports`
+```
+// bad
+let foo = 3;
+export { foo };
+
+// good
+const foo = 3;
+export { foo };
+```
+
 ### 11属性Properties
 
 ### 12变量Variables
