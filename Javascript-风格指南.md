@@ -1,4 +1,4 @@
-### 目录
+### <a name="top">目录</a>
 - 1.<a href="#1">类型</a>
 - 2.<a href="#2">变量声明</a>
 - 3.<a href="#3">对象</a>
@@ -36,6 +36,8 @@
   - array
   - function
 
+<a href="#top">back to top</a>
+
 ### <a name="2">2.变量声明References</a>
 - 2.1使用const代替var为主要变量声明方式，eslint规则：`prefer-const, no-const-assign, no-var`
 ```
@@ -68,6 +70,8 @@ console.log(window.a) // undefined
 console.log(window.b) // undefined
 ```
 - 2.4var声明变量为函数作用域，会成为window属性(浏览器宿主环境)
+
+<a href="#top">back to top</a>
 
 ### <a name="3">3.对象</a>
 - 3.1使用对象字面量`{}`方式声明对象，而非使用`new Object()`方式，eslint规则`no-new-object`
@@ -195,6 +199,7 @@ const copy = { ...origin, c: 3 }
 const { a, ...noA } = copy
 // { b: 2, c: 3 }
 ```
+<a href="#top">back to top</a>
 
 ### <a name="4">4.数组</a>
 - 4.1使用数组字面量`[]`方式声明数组，而非使用`new Array()`方式，eslint规则`no-array-constructor`
@@ -350,6 +355,7 @@ const arr3 = [
     4
 ]
 ```
+<a href="#top">back to top</a>
 
 ### <a name="5">5.解构赋值Destructuring</a>
 - 5.1当访问某对象的多个属性时应使用解构赋值方式，因为解构赋值能避免为这些属性创建临时引用。eslint规则：`prefer-destructuring`
@@ -403,6 +409,7 @@ function processInput(input) {
 // 访问属性只需考虑需要的属性
 const { left, top } = processInput(input);
 ```
+<a href="#top">back to top</a>
 
 ### <a name="6">6.字符串String</a>
 - 6.1使用单引号定义字符串，eslint规则：`quotes`
@@ -448,6 +455,7 @@ const foo = '\'this\' \i\s \"quoted\"';
 const foo = '\'this\' is "quoted"';
 const foo = `my name is '${name}'`;
 ```
+<a href="#top">back to top</a>
 
 ### <a name="7">7.函数Functions</a>
 - 7.1使用函数字面量方式声明函数，而非`new Function`方式。eslint规则：`no-new-func`
@@ -651,6 +659,7 @@ const short = function longUniqueMoreDescriptiveLexicalFoo() {
   // ...
 };
 ```
+<a href="#top">back to top</a>
 
 ### <a name="8">8箭头函数Arrow Functions</a>
 - 8.1当必须使用匿名函数(回调函数)时，尽量使用箭头函数。eslint规则:`prefer-arrow-callback, arrow-spacing`
@@ -772,6 +781,7 @@ const itemHeight = (item) => {
    bar
 )
 ```
+<a href="#top">back to top</a>
 
 ### <a name="9">9类和构造函数Classes & Constructors</a>
 - 9.1使用`class`语法代替直接操作原型`prototype`，因为`class`语法更简洁，更容易推理。
@@ -941,6 +951,7 @@ class Foo {
   bar() { return 2; }
 }
 ```
+<a href="#top">back to top</a>
 
 ### <a name="10">10模块Modules</a>
 - 10.1尽量使用es6模块`import/export`代替非标准的模块系统。
@@ -1016,9 +1027,15 @@ export default function foo() {}
 ```
 - 10.7
 
+<a href="#top">back to top</a>
+
 ### <a name="11">11属性Properties</a>
 
+<a href="#top">back to top</a>
+
 ### <a name="12">12变量Variables</a>
+
+<a href="#top">back to top</a>
 
 ### <a name="13">13控制语句Control Statements</a>
 - 13.1控制语句过长，或语句每个控制条件过长时，每个控制条件应换行书写，且逻辑运算符应书写在行首。
@@ -1081,3 +1098,4 @@ if (!isRunning) {
   startRunning();
 }
 ```
+<a href="#top">back to top</a>
