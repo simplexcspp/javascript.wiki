@@ -1,6 +1,17 @@
 ### 目录
 - 1.<a href="#1">类型</a>
 - 2.<a href="#2">变量声明</a>
+- 3.<a href="#3">对象</a>
+- 4.<a href="#4">数组</a>
+- 5.<a href="#5">解构赋值</a>
+- 6.<a href="#6">字符串</a>
+- 7.<a href="#7">函数</a>
+- 8.<a href="#8">箭头函数</a>
+- 9.<a href="#9">类class</a>
+- 10.<a href="#10">模块module</a>
+- 11.<a href="#11">属性</a>
+- 12.<a href="#12">变量</a>
+- 13.<a href="#12">控制语句</a>
 
 ### <a name="1">1.类型Types</a>
 - 1.1基本类型
@@ -58,7 +69,7 @@ console.log(window.b) // undefined
 ```
 - 2.4var声明变量为函数作用域，会成为window属性(浏览器宿主环境)
 
-### 3.对象
+### <a name="3">3.对象</a>
 - 3.1使用对象字面量`{}`方式声明对象，而非使用`new Object()`方式，eslint规则`no-new-object`
 - 3.2使用属性简洁表示法定义对象，简洁且描述性更好
 ```
@@ -185,7 +196,7 @@ const { a, ...noA } = copy
 // { b: 2, c: 3 }
 ```
 
-### 4.数组
+### <a name="4">4.数组</a>
 - 4.1使用数组字面量`[]`方式声明数组，而非使用`new Array()`方式，eslint规则`no-array-constructor`
 - 4.2使用`push`往数组添加元素，而非使用直接赋值方式
 ```
@@ -340,7 +351,7 @@ const arr3 = [
 ]
 ```
 
-### 5.解构赋值Destructuring
+### <a name="5">5.解构赋值Destructuring</a>
 - 5.1当访问某对象的多个属性时应使用解构赋值方式，因为解构赋值能避免为这些属性创建临时引用。eslint规则：`prefer-destructuring`
 ```
 // bad
@@ -393,7 +404,7 @@ function processInput(input) {
 const { left, top } = processInput(input);
 ```
 
-### 6.字符串String
+### <a name="6">6.字符串String</a>
 - 6.1使用单引号定义字符串，eslint规则：`quotes`
 ```
 // bad
@@ -438,7 +449,7 @@ const foo = '\'this\' is "quoted"';
 const foo = `my name is '${name}'`;
 ```
 
-### 7.函数Functions
+### <a name="7">7.函数Functions</a>
 - 7.1使用函数字面量方式声明函数，而非`new Function`方式。eslint规则：`no-new-func`
 - 7.2多个参数的函数宜将每个参数单独放一行，最后一项后面加`,`，eslint规则：`function-paren-newline`
 ```
@@ -641,8 +652,7 @@ const short = function longUniqueMoreDescriptiveLexicalFoo() {
 };
 ```
 
-### 8箭头函数Arrow Functions
-
+### <a name="8">8箭头函数Arrow Functions</a>
 - 8.1当必须使用匿名函数(回调函数)时，尽量使用箭头函数。eslint规则:`prefer-arrow-callback, arrow-spacing`
 > 因为箭头函数语法简洁，且this绑定为定义时所在的作用域，而不是指向运行时所在的作用域，这通常可能是你期望的结果。
 ```
@@ -763,8 +773,7 @@ const itemHeight = (item) => {
 )
 ```
 
-### 9类和构造函数Classes & Constructors
-
+### <a name="9">9类和构造函数Classes & Constructors</a>
 - 9.1使用`class`语法代替直接操作原型`prototype`，因为`class`语法更简洁，更容易推理。
 ```
 // bad
@@ -933,8 +942,7 @@ class Foo {
 }
 ```
 
-### 10模块Modules
-
+### <a name="10">10模块Modules</a>
 - 10.1尽量使用es6模块`import/export`代替非标准的模块系统。
 ```
 // bad
@@ -1008,11 +1016,11 @@ export default function foo() {}
 ```
 - 10.7
 
-### 11属性Properties
+### <a name="11">11属性Properties</a>
 
-### 12变量Variables
+### <a name="12">12变量Variables</a>
 
-### 13控制语句Control Statements
+### <a name="13">13控制语句Control Statements</a>
 - 13.1控制语句过长，或语句每个控制条件过长时，每个控制条件应换行书写，且逻辑运算符应书写在行首。
 > 在行首书写逻辑运算符可以保持运算符对齐，遵循类似于方法链接的模式。同时也提高了代码可读性，更容易直观地阅读复杂的逻辑。
 ```
