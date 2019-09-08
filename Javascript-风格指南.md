@@ -1,4 +1,8 @@
-### 1.类型Types
+### 目录
+- 1.<a href="#1">类型</a>
+- 2.<a href="#2">变量声明</a>
+
+### <a href="1">1.类型Types</a>
 - 1.1基本类型
   - string
     - 装箱转换
@@ -993,6 +997,16 @@ export { foo };
 const foo = 3;
 export { foo };
 ```
+- 10.6只有一个导出的模块中，宜使用`export default`代替`export`。eslint规则：`import/prefer-default-export`
+> 建议一个模块只有一个导出，这样代码的可读性和可维护性更好。
+```
+// bad
+export function foo() {}
+
+// good
+export default function foo() {}
+```
+- 10.7
 
 ### 11属性Properties
 
