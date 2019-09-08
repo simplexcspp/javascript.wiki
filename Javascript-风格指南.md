@@ -25,7 +25,7 @@
   - array
   - function
 
-### 2.变量声明References
+### <a href="1">2.变量声明References</a>
 - 2.1使用const代替var为主要变量声明方式，eslint规则：`prefer-const, no-const-assign, no-var`
 ```
 const num = 1
