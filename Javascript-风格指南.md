@@ -1025,8 +1025,45 @@ export function foo() {}
 // good
 export default function foo() {}
 ```
-- 10.7
+- 10.7将所有`import`导入放在非导入语句之前。eslint规则：`import/first`
+```
+// bad
+import foo from 'foo';
+foo.init();
 
+import bar from 'bar';
+
+// good
+import foo from 'foo';
+import bar from 'bar';
+
+foo.init();
+```
+- 10.8导入多个元素时，元素之间使用换行书写风格。
+```
+// bad
+import {longNameA, longNameB, longNameC, longNameD, longNameE} from 'path';
+
+// good
+import {
+  longNameA,
+  longNameB,
+  longNameC,
+  longNameD,
+  longNameE,
+} from 'path';
+```
+- 10.9模块导入语句中不应该使用`webpack`的`loader`语法，eslint规则：`import/no-webpack-loader-syntax`
+> 因为在导入中使用`webpack`的`loader`语法，会将代码耦合到模块打包，应在`webpack.config.js`使用loader相关配置。
+```
+// bad
+import fooSass from 'css!sass!foo.scss';
+import barCss from 'style!css!bar.css';
+
+// good
+import fooSass from 'foo.scss';
+import barCss from 'bar.css';
+```
 <a href="#top">back to top</a>
 
 ### <a name="11">11属性Properties</a>
