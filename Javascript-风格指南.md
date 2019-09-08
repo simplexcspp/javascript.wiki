@@ -2,7 +2,7 @@
 - 1.<a href="#1">类型</a>
 - 2.<a href="#2">变量声明</a>
 
-### <a href="1">1.类型Types</a>
+### <a name="1">1.类型Types</a>
 - 1.1基本类型
   - string
     - 装箱转换
@@ -25,7 +25,7 @@
   - array
   - function
 
-### <a href="2">2.变量声明References</a>
+### <a name="2">2.变量声明References</a>
 - 2.1使用const代替var为主要变量声明方式，eslint规则：`prefer-const, no-const-assign, no-var`
 ```
 const num = 1
