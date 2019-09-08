@@ -1,1 +1,1 @@
-Welcome to the javascript wiki!
+Welcome to javascript tips.
