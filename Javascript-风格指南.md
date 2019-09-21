@@ -11,7 +11,9 @@
 - 10.<a href="#10">模块module</a>
 - 11.<a href="#11">属性</a>
 - 12.<a href="#12">变量</a>
-- 13.<a href="#12">控制语句</a>
+- 13.<a href="#13">控制语句</a>
+- 14.<a href="#14">比较运算符&等于Comparison Operators & Equality</a>
+- 15.<a href="#15">变量(函数)提升Hoisting</a>
 
 ### <a name="1">1.类型Types</a>
 - 1.1基本类型
@@ -1067,10 +1069,242 @@ import barCss from 'bar.css';
 <a href="#top">back to top</a>
 
 ### <a name="11">11属性Properties</a>
+- 11.1使用`.`访问对象属性，eslint规则：`dot-notation`
+```
+const luke = {
+  jedi: true,
+  age: 28,
+};
+
+// bad
+const isJedi = luke['jedi'];
+
+// good
+const isJedi = luke.jedi;
+```
+- 11.2使用`[]`访问对象变量属性
+```
+const luke = {
+  jedi: true,
+  age: 28,
+};
+
+function getProp(prop) {
+  return luke[prop];
+}
+
+const isJedi = getProp('jedi');
+```
+- 11.3冥计算时，使用冥计算符`**`，eslint规则：`no-restricted-properties`
+```
+// bad
+const binary = Math.pow(2, 10);
+
+// good
+const binary = 2 ** 10;
+```
 
 <a href="#top">back to top</a>
 
 ### <a name="12">12变量Variables</a>
+- 12.1总是使用`const、let`定义变量，避免全局属性及全局命名空间产生。eslint规则：`no-undef prefer-const`
+```
+// bad
+superPower = new SuperPower();
+
+// good
+const superPower = new SuperPower();
+```
+- 12.2一个`const、let`只声明一个变量，避免同时声明多个变量，eslint规则：`one-var`
+> why?便于新增变量，不必担心`,`与`;`混用出错，同时也便于每个变量debugger。
+```
+// bad
+const items = getItems(),
+    goSportsTeam = true,
+    dragonball = 'z';
+
+// bad
+// (compare to above, and try to spot the mistake)
+const items = getItems(),
+    goSportsTeam = true;
+    dragonball = 'z';
+
+// good
+const items = getItems();
+const goSportsTeam = true;
+const dragonball = 'z';
+```
+- 12.3对所有`const`、`let`声明变量进行分组。
+> why?当你后一个变量声明需要引用前一个变量声明时，非常有用。
+```
+// bad
+let i, len, dragonball,
+    items = getItems(),
+    goSportsTeam = true;
+
+// bad
+let i;
+const items = getItems();
+let dragonball;
+const goSportsTeam = true;
+let len;
+
+// good
+const goSportsTeam = true;
+const items = getItems();
+let dragonball;
+let i;
+let length;
+```
+- 12.4在合理的位置声明你需要的变量。
+> why? 声明的变量为块级作用域，而非函数作用域。
+```
+// bad - unnecessary function call
+function checkName(hasName) {
+  const name = getName();
+
+  if (hasName === 'test') {
+    return false;
+  }
+
+  if (name === 'test') {
+    this.setName('');
+    return false;
+  }
+
+  return name;
+}
+
+// good
+function checkName(hasName) {
+  if (hasName === 'test') {
+    return false;
+  }
+
+  const name = getName();
+
+  if (name === 'test') {
+    this.setName('');
+    return false;
+  }
+
+  return name;
+}
+```
+- 12.5不使用`=`链式声明变量，eslint规则:`no-multi-assign`
+> why? 链式声明变量会创建隐式全局变量
+```
+// bad
+(function example() {
+  // JavaScript interprets this as
+  // let a = ( b = ( c = 1 ) );
+  // The let keyword only applies to variable a; variables b and c become
+  // global variables.
+  let a = b = c = 1;
+}());
+
+console.log(a); // throws ReferenceError
+console.log(b); // 1
+console.log(c); // 1
+
+// good
+(function example() {
+  let a = 1;
+  let b = a;
+  let c = a;
+}());
+
+console.log(a); // throws ReferenceError
+console.log(b); // throws ReferenceError
+console.log(c); // throws ReferenceError
+
+// the same applies for `const`
+```
+- 12.6尽量避免使用`++`、`--`语句，eslint规则：`no-plusplus`
+> why? 受自动`;`影响`++`、`--`语句可能会产生非期望的自增、自减错误。同时`num += 1`也比`num++ / num ++`更直观、表达性更强。
+```
+// bad
+
+const array = [1, 2, 3];
+let num = 1;
+num++;
+--num;
+
+let sum = 0;
+let truthyCount = 0;
+for (let i = 0; i < array.length; i++) {
+  let value = array[i];
+  sum += value;
+  if (value) {
+    truthyCount++;
+  }
+}
+
+// good
+
+const array = [1, 2, 3];
+let num = 1;
+num += 1;
+num -= 1;
+
+const sum = array.reduce((a, b) => a + b, 0);
+const truthyCount = array.filter(Boolean).length;
+```
+- 12.7避免`=`前后出现换行，如果你的变量值过长，可在值上加`()`，eslint规则：`operator-linebreak`
+> why? 容易引起混淆，不便于分析代码。
+```
+// bad
+const foo =
+  superLongLongLongLongLongLongLongLongFunctionName();
+
+// bad
+const foo
+  = 'superLongLongLongLongLongLongLongLongString';
+
+// good
+const foo = (
+  superLongLongLongLongLongLongLongLongFunctionName()
+);
+
+// good
+const foo = 'superLongLongLongLongLongLongLongLongString';
+```
+- 12.8避免定义但未使用的变量，eslint规则：`no-unused-vars`
+> why? 定义但未使用的变量，可能是由于一个不完整的代码重构工作导致，这些变量可能对代码阅读者产生混淆。
+```
+// bad
+
+var some_unused_var = 42;
+
+// Write-only variables are not considered as used.
+var y = 10;
+y = 5;
+
+// A read for a modification of itself is not considered as used.
+var z = 0;
+z = z + 1;
+
+// Unused function arguments.
+function getX(x, y) {
+    return x;
+}
+
+// good
+
+function getXPlusY(x, y) {
+  return x + y;
+}
+
+var x = 1;
+var y = a + 2;
+
+alert(getXPlusY(x, y));
+
+// 'type' is ignored even if unused because it has a rest property sibling.
+// This is a form of extracting an object that omits the specified keys.
+var { type, ...coords } = data;
+// 'coords' is now the 'data' object without its 'type' property.
+```
 
 <a href="#top">back to top</a>
 
@@ -1135,4 +1369,12 @@ if (!isRunning) {
   startRunning();
 }
 ```
+<a href="#top">back to top</a>
+
+### <a name="14">14比较运算符&等于Comparison Operators & Equality</a>
+
+<a href="#top">back to top</a>
+
+### <a name="15">15变量(函数)提升Hoisting</a>
+
 <a href="#top">back to top</a>
